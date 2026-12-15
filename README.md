@@ -31,8 +31,9 @@ This keeps your password private and safe.
 pip install requests
 ```
 # Run
+```bash
 python password_checker.py
-
+```
 # Tech Used
 - Python
 - Have I Been Pwned API
