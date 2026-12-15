@@ -27,15 +27,11 @@ This keeps your password private and safe.
 
 # Installation
 
-``bash
+```bash
 pip install requests
-
+```
 # Run
 python password_checker.py
-
-Enter your password or type 'exit' to quit: MyNew@Pass123
-Strong: Your password is secured!
-NOT LEAKED - This password never leaked
 
 # Tech Used
 - Python
