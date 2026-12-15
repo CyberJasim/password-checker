@@ -1,13 +1,23 @@
-# password strength checker
-
 import string
+import hashlib
+import requests
 
-# password strength check conditions:
-# 1. Minimum length of 8 characters
-# 2. At least one numeric digit
-# 3. At least one uppercase letter
-# 4. At least one lowercase letter
-# 5. At least one special symbol
+def check_pwned(password):
+    sha1_hash = hashlib.sha1(password.encode()).hexdigest().upper()
+    prefix = sha1_hash[:5]
+    suffix = sha1_hash[5:]
+
+    try:
+        response = requests.get(f"https://api.pwnedpasswords.com/range/{prefix}")
+    except:
+        return "Could not check leak - No Internet"
+
+    for line in response.text.splitlines():
+        hash_part, count = line.split(':')
+        if hash_part == suffix:
+            return f"LEAKED! This password leaked {count} times in data breaches!"
+    
+    return "NOT LEAKED - This password never leaked"
 
 def check_password_strength(password):
     if len(password) < 8: 
@@ -27,7 +37,6 @@ def check_password_strength(password):
 
     return "Strong: Your password is secured!"
 
-
 def password_checker():
     print("Welcome to the password strength checker")
 
@@ -41,7 +50,9 @@ def password_checker():
         result = check_password_strength(password)
         print(result)
 
+        leak_result = check_pwned(password)
+        print(leak_result)
+        print("----------------------------------")
 
-# Run the password checker tool
 if __name__ == "__main__":
     password_checker()
