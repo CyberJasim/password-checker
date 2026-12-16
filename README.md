@@ -2,7 +2,7 @@
 
 A Python-based cybersecurity tool that checks password strength and detects whether a password has appeared in known data breaches using the Have I Been Pwned (HIBP) API.
 
-# Features
+## Features
 
 **1. Strength Check**
 - Minimum 8 characters
@@ -30,7 +30,7 @@ This keeps your password private and safe.
 ```bash
 pip install requests
 ```
-# Run
+## Run
 ```bash
 python password_checker.py
 ```
