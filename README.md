@@ -1,8 +1,8 @@
-# Password Strength Checker
+# Password Strength Checker with Data Breach Detection 🔐
 
-A simple Python tool that checks password strength and checks if your password was leaked in a data breach.
+A Python-based cybersecurity tool that checks password strength and detects whether a password has appeared in known data breaches using the Have I Been Pwned (HIBP) API.
 
-Features
+# Features
 
 **1. Strength Check**
 - Minimum 8 characters
@@ -34,7 +34,16 @@ pip install requests
 ```bash
 python password_checker.py
 ```
-# Tech Used
+# Technologies Used
 - Python
-- Have I Been Pwned API
 - SHA-1 Hashing
+- Have I Been Pwned API
+- k-Anonymity
+
+# Privacy & Security
+Your actual password is never sent to the HIBP API. Only a partial SHA-1 hash is shared for breach lookup.
+
+# Author
+CyberJasim
+
+⭐ If you find this project useful, consider giving it a star!
